@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 100px;
+            color: black;
+        }
+
+        #image-container {
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 0 4px 10px rgb(110, 110, 110, 0.3);
+            margin-top: 10vh;
+            text-align: center;
+            padding: 24px;
+            background-color: white;
+        }
+
+        #image-slide {
+            height: 22vh;
+        }
+
+        img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 3px solid black;
+            box-shadow: 0 2px 8px rgba(30, 28, 28, 0.1);
+            margin-bottom: 16px;
+        }
+
+        button {
+            background-color: rgba(0, 0, 0, 0.6);
+            border: 2px solid grey;
+            border-radius: 10px;
+            padding: 10px;
+            color: white;
+            font-size: 20px;
+        }
+
+        button:hover {
+            background-color: grey;
+        }
+    </style>
+</head>
+
+<body>
+
+</body>
+<button onclick="previous()"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+        fill="#ffffff">
+        <path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z" />
+    </svg></button>
+<section id="image-container">
+    <img src="cool.jpg" alt="" id="profile">
+    <div id="image-slide">
+        <h1 id="username">Folorunsho Ayomide</h1>
+        <p id="email">folorunsholizzy10@gmail.com</p>
+        <p id="gender">female</p>
+        <p id="skills">Cyber Security</p>
+    </div>
+
+</section>
+<button onclick="next()"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+        fill="#ffffff">
+        <path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z" />
+    </svg></button>
+
+</html>
+<script>
+    let image = document.getElementById('profile')
+    let username = document.getElementById('username')
+    let email = document.getElementById('email')
+    let gender = document.getElementById('gender')
+    let skills = document.getElementById('skills')
+    let counter = 0
+    let user1 = {
+        name: 'Adebayo Quadri',
+        profile: 'https://i.pinimg.com/736x/08/f9/2d/08f92d6f18cb05dbe9f887b081c2ab1c.jpg',
+        email: 'adebayoquadri12345@gmail.com',
+        gender: 'male',
+        skills: 'app development'
+    }
+    let user2 = {
+        name: 'Adeleke Ayooluwa',
+        profile: 'https://i.pinimg.com/1200x/0d/52/0a/0d520ae1ce0ed0c07fc7d4fa426dbbd8.jpg',
+        email: 'adelekeayo22@gmail.com',
+        gender: 'male',
+        skills: 'web development'
+    }
+    let user3 = {
+        name: 'Adetayo Olamilekan',
+        profile: 'https://i.pinimg.com/736x/0c/2f/c3/0c2fc3bf1802d2044b480e7bd2cf28d4.jpg',
+        email: 'adetayotechventure@gmail.com',
+        gender: 'male',
+        skills: 'web development'
+    }
+    let user4 = {
+        name: 'Justin Patrick',
+        profile: 'https://i.pinimg.com/736x/51/0f/17/510f17691fcb1392247ff5679ae319ed.jpg',
+        email: 'Patrickdam07@gmail.com',
+        gender: 'male',
+        skills: 'web development'
+    }
+    let user5 = {
+        name: 'Abajesude Heritage',
+        profile: 'https://i.pinimg.com/736x/a0/df/b9/a0dfb9bf073d27ba001086cb649f3453.jpg',
+        email: 'Heritageabajesude@gmail.com',
+        gender: 'male',
+        skills: 'web development'
+    }
+    let user6 = {
+        name: 'Odeyemi Emmanuel',
+        profile: 'https://i.pinimg.com/736x/28/65/29/2865292ac93caf75763c354c340b2748.jpg',
+        email: 'emmanuel@gmail.com',
+        gender: 'male',
+        skills: 'web development'
+    }
+    let user7 = {
+        name: 'Folorunsho Ayomide',
+        profile: 'cool.jpg',
+        email: 'folorunsholizzy10@gmail.com',
+        gender: 'female',
+        skills: 'cyber security'
+    }
+    let array = [user1, user2, user3, user4, user5, user6, user7]
+    console.log(array);
+    function next() {
+        if (counter === array.length - 1) {
+            counter = 0;
+        } else {
+            counter++;
+        }
+        image.src = array[counter].profile;
+        username.innerHTML = array[counter].name;
+        skills.innerHTML = array[counter].skills;
+        email.innerHTML = array[counter].email;
+        gender.innerHTML = array[counter].gender;
+    }
+    function previous() {
+        if (counter === 0) {
+            counter = array.length - 1;
+        } else {
+            counter--;
+        }
+        image.src = array[counter].profile;
+        username.innerHTML = array[counter].name;
+        skills.innerHTML = array[counter].job;
+        email.innerHTML = array[counter].email;
+        gender.innerHTML = array[counter].age;
+    }
+
+</script>
